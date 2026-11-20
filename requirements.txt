@@ -1,0 +1,13 @@
+# Runtime
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+yfinance>=0.2.40
+
+# Development
+pytest>=8.0
+ruff>=0.6
+
+# The package itself, from src/, in editable mode
+-e .

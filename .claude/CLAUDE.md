@@ -10,11 +10,30 @@ This is a learning project (EPFL CS student, background in DSP from audio, new t
 
 Python 3.11+, numpy, pandas, scipy, matplotlib, yfinance, pytest. No backtesting frameworks: everything is built from scratch.
 
+## Layout
+
+| Path | Holds |
+|---|---|
+| `src/trendfilter/` | the package: data loading, filters, signals, backtest, metrics, plotting functions |
+| `scripts/` | thin entry points that load data, run the pipeline and save figures. No logic of their own |
+| `tests/` | mirrors `src/trendfilter/` (see the `write-tests` skill) |
+| `data/` | downloaded datasets, git-ignored |
+| `figures/` | figures saved by the scripts, git-ignored |
+
+## Modularity
+
+- **One responsibility per module**, grouped by stage of the pipeline: data, filters, signals, backtest, metrics, plotting. A module should be explainable in one sentence.
+- **Small, composable functions.** Filters take a series and return a series. Signals take a filtered series and return positions. The backtest takes prices and positions. Any filter can then be swapped into the same pipeline.
+- **Pure computation, I/O at the edges.** Downloading, file reads and writes, and plotting stay out of the computation modules, so the math is testable without network or display.
+- **Plotting functions live in the package** and return a matplotlib `Figure`. Scripts call them and save the result. A script that grows logic moves that logic into the package.
+- **No premature abstraction.** Extract a shared helper or a base class when a second real use appears, not before.
+
 ## Tooling
 
-- Lint and format with **ruff**: `ruff check .` and `ruff format .`
+- Set up: `python -m venv .venv`, activate it, then `pip install -r requirements.txt` (installs the package in editable mode).
+- Lint and format with **ruff**: `ruff check .` and `ruff format .` (config in `pyproject.toml`).
 - Run tests with **pytest**: `pytest`
-- Downloaded market data goes in `data/` (git-ignored).
+- Scripts run from the project root: `python scripts/<name>.py`.
 
 ## Workflow
 

@@ -115,9 +115,7 @@ def notation_symbols() -> set[str]:
 
 def git(*args: str) -> subprocess.CompletedProcess | None:
     try:
-        return subprocess.run(
-            ["git", *args], check=False, cwd=ROOT, capture_output=True, text=True
-        )
+        return subprocess.run(["git", *args], check=False, cwd=ROOT, capture_output=True, text=True)
     except OSError:  # git not installed
         return None
 
@@ -147,8 +145,8 @@ def check_links(doc: Path, text: str) -> list[str]:
         text (str): the doc's text, with code blocks already removed.
 
     Returns:
-        list[str]: each target whose file does not exist, or whose #Lx / #Lx-Ly anchor is not a line range
-        inside the file (first line >= 1, first <= last, last <= the file's line count).
+        list[str]: each target whose file does not exist, or whose #Lx / #Lx-Ly anchor is not
+        a line range inside the file (first line >= 1, first <= last, last <= its line count).
     """
     broken = []
     # A link inside inline code is literal text, quoted as an example
@@ -164,9 +162,7 @@ def check_links(doc: Path, text: str) -> list[str]:
         lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
         if lines and file.is_file():
             first, last = int(lines[1]), int(lines[2] or lines[1])
-            n_lines = len(
-                file.read_text(encoding="utf-8", errors="ignore").splitlines()
-            )
+            n_lines = len(file.read_text(encoding="utf-8", errors="ignore").splitlines())
             if not 1 <= first <= last <= n_lines:
                 broken.append(target)
     return broken
@@ -202,27 +198,21 @@ def check(
         if re.fullmatch(r"[0-9a-f]{7,40}", token):  # a commit hash
             continue
         base = token.split("::")[0].split("#")[0]
-        if base.startswith(
-            (".", "[")
-        ):  # an extension (".npz"), a dotfile, quoted link syntax
+        if base.startswith((".", "[")):  # an extension (".npz"), a dotfile, quoted link syntax
             continue
-        if re.search(
-            r"<[^<>]+>", base
-        ):  # a template placeholder, docs/results/<topic>.md
+        if re.search(r"<[^<>]+>", base):  # a template placeholder, docs/results/<topic>.md
             continue
         if base.endswith(FILE_EXTS) or base.endswith("/"):
             stripped = base.rstrip("/")
             if "/" in stripped:  # a full path
                 if not (ROOT / stripped).exists():
                     found[
-                        "generated, not checked"
-                        if generated(stripped)
-                        else "missing path"
+                        "generated, not checked" if generated(stripped) else "missing path"
                     ].append(base)
             elif stripped not in names and not (ROOT / stripped).exists():
-                found[
-                    "generated, not checked" if is_ignored(stripped) else "missing path"
-                ].append(base)
+                found["generated, not checked" if is_ignored(stripped) else "missing path"].append(
+                    base
+                )
             elif strict:
                 found["short name, give the full path"].append(base)
             continue
@@ -261,9 +251,7 @@ def main(argv: list[str]) -> int:
                 print(f"  {label}: {item}")
         if not any(found.values()):
             print("  OK")
-        failed |= bool(
-            found["missing path"] or found["not in the source"] or found["broken link"]
-        )
+        failed |= bool(found["missing path"] or found["not in the source"] or found["broken link"])
     return 1 if failed else 0
 
 
