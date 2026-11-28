@@ -14,10 +14,15 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+# Test folders mirror the packages in src/ and have no __init__.py, so test files with the same
+# name in two folders need importlib mode to import side by side
+addopts = "--import-mode=importlib"
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Folders holding first-party modules, for import sorting
+src = ["src", "figures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
