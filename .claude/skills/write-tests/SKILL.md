@@ -62,7 +62,7 @@ Anyone should find the tests for a module without searching. `tests/` replicates
 ```
 src/marketdata/data.py              ->  tests/marketdata/test_data.py
 src/signalstats/spectral.py         ->  tests/signalstats/test_spectral.py
-src/filtertrend/filters/ema.py      ->  tests/filtertrend/filters/test_ema.py
+src/trendfilter/filters/ema.py      ->  tests/trendfilter/filters/test_ema.py
 ```
 
 - **Same folders, same names**, with a `test_` prefix on the file. Create the folder in `tests/` the first time a source folder gets tests. Without a `src/` layout, mirror the package folder the same way.

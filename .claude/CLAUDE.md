@@ -16,7 +16,7 @@ Python 3.11+, numpy, pandas, scipy, matplotlib, yfinance, pytest. No backtesting
 |---|---|
 | `src/marketdata/` | tested package for the raw data: the tickers studied, and downloading and caching their daily prices (`data.py`), the only code that touches the network |
 | `src/signalstats/` | tested package for the input signals: log prices and returns, and their statistics (spectral, distribution, volatility) |
-| `src/filtertrend/` | tested package, to come, for the trend extraction: filters, then signals, backtest, metrics |
+| `src/trendfilter/` | tested package, to come, for the trend extraction: filters, then signals, backtest, metrics |
 | `scripts/` | thin entry points for non-figure tasks (e.g. `download_data.py`). No logic of their own |
 | `figures/` | plotting code, untested: `plotting.py` (shared plotting functions) and one `plot_<topic>.py` script per set of figures |
 | `figures/output/` | the PNGs those scripts save, tracked so the docs can show them |
