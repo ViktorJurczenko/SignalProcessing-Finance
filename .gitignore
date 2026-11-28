@@ -15,11 +15,9 @@ venv/
 .coverage
 htmlcov/
 
-# Downloaded market data and generated figures (folders kept, contents ignored)
+# Downloaded market data (folder kept, contents ignored)
 data/*
 !data/.gitkeep
-figures/*
-!figures/.gitkeep
 
 # Environment / local settings
 .env
