@@ -38,14 +38,14 @@ Here $\mu$ is a constant mean, and $R(k)$ is in the squared units of $x$. In wor
 The covariance between two samples is their autocorrelation with the mean's contribution removed:
 
 $$
-\large \operatorname{Cov}(x_t, x_{t+k}) = R(x_t, x_{t+k}) - \mu^2
+\large \mathrm{Cov}(x_t, x_{t+k}) = R(x_t, x_{t+k}) - \mu^2
 $$
 
 Two simplifications turn this into a single function of the lag, $R(k)$, used everywhere below.
 
 **Why $R(k)$ and not $R(x_t, x_{t+k})$.** I assume the signals are WSS (section 2.2 discusses how well that holds). The autocorrelation then depends on the lag $k$ alone, not on the time $t$.
 
-**Why the $\mu^2$ term drops.** Every signal on this page is centred before anything is computed, by subtracting its mean, so $\mu = 0$. The covariance is then the autocorrelation itself, $\operatorname{Cov}(x_t, x_{t+k}) = R(k)$, and the variance is $\sigma^2 = R(0)$. In practice the mean subtracted is the sample mean $\bar{x}$, an estimate of $\mu$ (section 3.2).
+**Why the $\mu^2$ term drops.** Every signal on this page is centred before anything is computed, by subtracting its mean, so $\mu = 0$. The covariance is then the autocorrelation itself, $\mathrm{Cov}(x_t, x_{t+k}) = R(k)$, and the variance is $\sigma^2 = R(0)$. In practice the mean subtracted is the sample mean $\bar{x}$, an estimate of $\mu$ (section 3.2).
 
 A second assumption hides behind every estimate on this page. We only have one price history, not many draws of it. Averaging over time therefore has to stand in for averaging over draws, which is called ergodicity. Without it, a time average would not converge to $R(k)$ even with infinite data.
 
@@ -57,7 +57,7 @@ We can't prove a real series is stationary. It is a model, and it holds better f
 
 | Signal | Stationary? | Why |
 |---|---|---|
-| log price $p_t$ | No | It behaves roughly like a random walk, $p_t = p_{t-1} + r_t$. If the returns have variance $\sigma^2$, then $\operatorname{Var}(p_t)$ grows like $t \sigma^2$, so the variance depends on $t$ |
+| log price $p_t$ | No | It behaves roughly like a random walk, $p_t = p_{t-1} + r_t$. If the returns have variance $\sigma^2$, then $\mathrm{Var}(p_t)$ grows like $t \sigma^2$, so the variance depends on $t$ |
 | log return $r_t$ | Roughly, in the mean. Debatable in the variance | The mean stays close to zero. But volatility comes in calm and turbulent regimes ([figure 6](../../figures/output/data_overview/6_rolling_volatility.png)) |
 
 Taking differences, $r_t = p_t - p_{t-1}$, is the step that removes the random walk. Section 5.3 shows it is a high-pass filter.
