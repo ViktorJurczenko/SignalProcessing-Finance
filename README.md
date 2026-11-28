@@ -98,7 +98,7 @@ Python 3.11 or later. From the project root:
 
 ```
 python -m venv .venv
-.venv\Scripts\activate          # Windows. On macOS or Linux: source .venv/bin/activate
+.venv\Scripts\activate           # Windows. On macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt  # dependencies, and the package itself in editable mode
 ```
 
