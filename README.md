@@ -1,6 +1,6 @@
 # Signal processing for finance
 
-This project aims at extracting trend out of prices signals using filter design.
+This project aims at extracting trend out of price signals using filter design.
 
 I am a third-year computer science student at EPFL. I have a background in DSP, and this project is where I apply it to finance for the first time. Everything is built from scratch in Python, with numpy, pandas, scipy and matplotlib, and no backtesting framework, so every step can be read and tested. The prices come from Yahoo Finance, through yfinance.
 
