@@ -103,17 +103,18 @@ Unfinished work is flagged next to the claim it qualifies, and the flag goes awa
 
 ## Math in project docs
 
-Formulas are LaTeX, in GitHub's code-span forms:
+Formulas are LaTeX, between plain dollar signs, never in backticks:
 
-````markdown
-The smoothing factor is $`\alpha = 2/(N+1)`$.
+```markdown
+The smoothing factor is $\alpha = 2/(N+1)$.
 
-```math
-\large y_t = \alpha\,x_t + (1 - \alpha)\,y_{t-1}
+$$
+\large y_t = \alpha x_t + (1 - \alpha) y_{t-1}
+$$
 ```
-````
 
-- **Why code spans.** GitHub applies Markdown's backslash escapes inside plain `$...$` before rendering, so `\{` or `\,` lose their backslash and `x_*` can open italics. Inside $`...`$ and a ```` ```math ```` block the LaTeX reaches the renderer untouched.
+- **Why plain dollars.** The author's preference: math reads as math in the source, with no backticks around it.
+- **Known cost.** GitHub can apply Markdown's backslash escapes inside inline `$...$`, so a spacing command like `\,` or a brace `\{` may lose its backslash. Keep inline math free of them, and put a formula that needs them in a `$$` block.
 - **`\large` in display blocks** makes the main formulas read at a glance. Inline math stays at text size.
-- **Values stay outside the math:** $`N`$ = 20 days. The formula holds only symbols.
+- **Values stay outside the math:** $N$ = 20 days. The formula holds only symbols.
 - **Code is not math.** A name from the code stays in plain backticks, so the reader can search for it.

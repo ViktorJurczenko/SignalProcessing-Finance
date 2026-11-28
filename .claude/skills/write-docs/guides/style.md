@@ -23,6 +23,7 @@ Long, chained sentences are hard to read. These defaults keep prose light.
 - **At most one colon per sentence**, to introduce a list or an explanation. Two ideas joined by a colon usually read better as two sentences.
 - **Side details out of the sentence.** Dates, run folders, seeds and settings go in a caption or a protocol line, not mid-sentence.
 - **A term by its standard name**, defined at first use unless the reader can be expected to know it: "out of sample, that is on data the rule was not fitted on".
+- **No jargon abbreviations** (AR(1), GARCH, named tests). Common ones such as iid, FFT or a ticker like BTC are fine. Say what the thing is in words. An abbreviation the text uses often, such as PSD, is spelled out and defined at first use.
 - **A label for an object the text comes back to:** "the test period".
 
 ## Reasons: a bold lead-in
@@ -47,8 +48,9 @@ The lead-in lets a skimming reader find every reason. Variants such as `**Known 
 
 ## Numbers
 
-- **Scale small numbers in the column header**, not in every cell: a header "error, 10⁻⁴" with values like 7.9 reads better than 0.00079 or 7.9e-4.
-- **Units every time:** "per day", "in samples", "in basis points", "% per year".
+- **Scale small numbers in the column header**, not in every cell: a header "error in units of 10⁻⁴" with values like 7.9 reads better than 0.00079 or 7.9e-4.
+- **Units every time:** "per day", "in samples", "in basis points", "% per year". A header or label says "X in <unit>" ("σ in % per year", "price in USD"), never "X, <unit>".
+- **Dates in European format**, DD.MM.YYYY: "16.03.2020", in text, tables, captions and figure titles. A range of years stays "2015-2024".
 - **Label both sides of every comparison.** "a Sharpe of 0.8 for the EMA rule, 0.5 for buy-and-hold", never a bare "0.8 against 0.5". With several pairs, a small table with labelled rows is clearer.
 - **Say what a number was measured on:** "on the 2015-2024 test period" is more accurate than "the strategy's Sharpe".
 - **Ranges** as `a-b` or `a to b`.

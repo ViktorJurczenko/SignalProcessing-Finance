@@ -57,19 +57,19 @@ An edge case handled in the code but not tested is unprotected: the next refacto
 
 ## 4. The tests tree mirrors the source tree
 
-Anyone should find the tests for a module without searching. `tests/` replicates the source package's folder structure, one test file per source module:
+Anyone should find the tests for a module without searching. `tests/` replicates the folder structure of `src/`, one folder per package and one test file per source module:
 
 ```
-src/<package>/filters/ema.py        ->  tests/filters/test_ema.py
-src/<package>/backtest/costs.py     ->  tests/backtest/test_costs.py
-src/<package>/data.py               ->  tests/test_data.py
+src/marketdata/data.py              ->  tests/marketdata/test_data.py
+src/signalstats/spectral.py         ->  tests/signalstats/test_spectral.py
+src/filtertrend/filters/ema.py      ->  tests/filtertrend/filters/test_ema.py
 ```
 
 - **Same folders, same names**, with a `test_` prefix on the file. Create the folder in `tests/` the first time a source folder gets tests. Without a `src/` layout, mirror the package folder the same way.
 - **One file per module.** Don't put several modules' tests in one file, or split one module across files.
 - **Integration tests**, which exercise several modules together, go in `tests/integration/`, named after the workflow they cover (`test_backtest_pipeline.py`). They may be slower. Don't put a slow test in the mirrored unit tree.
 - **Test names state the behaviour:** `test_ema_raises_for_nonpositive_span`, not `test_ema_2`.
-- **Same basenames in different folders** (`tests/filters/test_utils.py` and `tests/backtest/test_utils.py`) need either `__init__.py` files in the test folders or pytest's `--import-mode=importlib`. Use whichever the project already uses.
+- **Same basenames in different folders** (`tests/filters/test_utils.py` and `tests/backtest/test_utils.py`) are handled by pytest's `--import-mode=importlib`, set in `pyproject.toml`. Don't add `__init__.py` files to the test folders: `tests/marketdata/__init__.py` would make a test package named `marketdata` that shadows the real one.
 - **Shared setup** goes in a `conftest.py` at the lowest folder that covers its users, the first time you would otherwise copy it into three files. Not before.
 
 ## 5. Never hit the network

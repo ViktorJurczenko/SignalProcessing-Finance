@@ -14,18 +14,22 @@ Python 3.11+, numpy, pandas, scipy, matplotlib, yfinance, pytest. No backtesting
 
 | Path | Holds |
 |---|---|
-| `src/trendfilter/` | the package: data loading, filters, signals, backtest, metrics, plotting functions |
-| `scripts/` | thin entry points that load data, run the pipeline and save figures. No logic of their own |
-| `tests/` | mirrors `src/trendfilter/` (see the `write-tests` skill) |
+| `src/marketdata/` | tested package for the raw data: the tickers studied, and downloading and caching their daily prices (`data.py`), the only code that touches the network |
+| `src/signalstats/` | tested package for the input signals: log prices and returns, and their statistics (spectral, distribution, volatility) |
+| `src/filtertrend/` | tested package, to come, for the trend extraction: filters, then signals, backtest, metrics |
+| `scripts/` | thin entry points for non-figure tasks (e.g. `download_data.py`). No logic of their own |
+| `figures/` | plotting code, untested: `plotting.py` (shared plotting functions) and one `plot_<topic>.py` script per set of figures |
+| `figures/output/` | the PNGs those scripts save, tracked so the docs can show them |
+| `docs/theory/` | theory notes: the assumptions, limits and reasoning behind each component, with the figures |
+| `tests/` | mirrors the packages in `src/` (see the `write-tests` skill) |
 | `data/` | downloaded datasets, git-ignored |
-| `figures/` | figures saved by the scripts, git-ignored |
 
 ## Modularity
 
-- **One responsibility per module**, grouped by stage of the pipeline: data, filters, signals, backtest, metrics, plotting. A module should be explainable in one sentence.
+- **One responsibility per module**, grouped by stage of the pipeline: data, returns, filters, signals, backtest, metrics. A module should be explainable in one sentence.
 - **Small, composable functions.** Filters take a series and return a series. Signals take a filtered series and return positions. The backtest takes prices and positions. Any filter can then be swapped into the same pipeline.
 - **Pure computation, I/O at the edges.** Downloading, file reads and writes, and plotting stay out of the computation modules, so the math is testable without network or display.
-- **Plotting functions live in the package** and return a matplotlib `Figure`. Scripts call them and save the result. A script that grows logic moves that logic into the package.
+- **Plotting lives in `figures/`, outside the package**, because figures are not tested. Plotting functions in `figures/plotting.py` return a matplotlib `Figure`, and the `plot_<topic>.py` scripts call them and save the result. Any computation a figure needs beyond a one-liner (a filter, a metric) goes in the package with tests, and the figure code only calls it.
 - **No premature abstraction.** Extract a shared helper or a base class when a second real use appears, not before.
 
 ## Tooling
@@ -33,7 +37,7 @@ Python 3.11+, numpy, pandas, scipy, matplotlib, yfinance, pytest. No backtesting
 - Set up: `python -m venv .venv`, activate it, then `pip install -r requirements.txt` (installs the package in editable mode).
 - Lint and format with **ruff**: `ruff check .` and `ruff format .` (config in `pyproject.toml`).
 - Run tests with **pytest**: `pytest`
-- Scripts run from the project root: `python scripts/<name>.py`.
+- Scripts run from the project root: `python scripts/<name>.py`, and figures with `python figures/plot_<topic>.py`.
 
 ## Workflow
 

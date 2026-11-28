@@ -21,7 +21,7 @@ Number sections in build-up order (`## 3.1`, `## 3.2`), so each depends only on 
 
 ## Math in LaTeX
 
-Inline math in `$...$`, display math in `$$...$$` (or GitHub's code-span forms, `guides/project-md.md`, when the notes are rendered on GitHub), one formula per display.
+Inline math in `$...$`, display math in `$$...$$`, never in backticks (see the math section of `guides/project-md.md`), one formula per display.
 
 - **Define every symbol where it first appears**, including the "obvious" ones. Use the symbols in `references/notation.md`, and add a new one there.
 - **A derivation goes line by line**, each step with a short justification. Say before it what is being shown, and check it on a number after it. An `aligned` block keeps the steps readable:
