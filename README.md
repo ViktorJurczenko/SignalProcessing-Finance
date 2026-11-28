@@ -1,16 +1,12 @@
 # Signal processing for finance
 
-This project treats asset prices as noisy signals, and trend following as a filter design problem. The trend is the low-frequency part of a log price, and the day-to-day noise is spread over every frequency. A causal low-pass filter can separate the two, and the slope of the filtered price can serve as a trading signal.
+This project aims at extracting trend out of prices signals using filter design.
 
-It is a personal learning project. I am a third-year computer science student at EPFL. I have a background in DSP, and this project is where I apply it to finance for the first time. Everything is built from scratch in Python, with numpy, pandas, scipy and matplotlib, and no backtesting framework, so every step can be read and tested. The prices come from Yahoo Finance, through yfinance.
+I am a third-year computer science student at EPFL. I have a background in DSP, and this project is where I apply it to finance for the first time. Everything is built from scratch in Python, with numpy, pandas, scipy and matplotlib, and no backtesting framework, so every step can be read and tested. The prices come from Yahoo Finance, through yfinance.
 
 The first part, which measures what the input signals look like, is done. The trend filters themselves are a work in progress (see [Trend filters](#trend-filters-work-in-progress)).
 
-The reasoning behind each part is in the [theory notes](docs/theory/README.md), written from first principles and meant to be read in order:
-
-1. [Autocorrelation and power spectrum](docs/theory/autocorrelation-and-psd.md): what the signals are, and how their structure looks in time and in frequency.
-2. [Distribution of returns](docs/theory/return-distribution.md): how far daily returns are from a normal distribution.
-3. [Volatility](docs/theory/volatility.md): how large the noise is, and how it changes over time.
+The reasoning behind each part is in the [theory notes](docs/theory/README.md).
 
 ## Highlights
 
@@ -67,7 +63,7 @@ A log price is the running sum of its returns, so it is the output of an integra
 
 ### Returns have fat tails, and volatility comes in clusters
 
-| Asset | Excess kurtosis | Days beyond ±4σ | Expected if normal | Rolling σ in % per year, lowest to highest |
+| Asset | Excess kurtosis | Days beyond ±4σ | Days beyond ±4σ if normal | Rolling σ in % per year, lowest to highest |
 |---|---|---|---|---|
 | Normal | 0 | | | |
 | SPY | 11.4 | 52 | 0.5 | 5.1 to 73.9 |

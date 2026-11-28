@@ -93,7 +93,7 @@ theoretical = stats.norm.ppf((np.arange(1, n + 1) - 0.5) / n)
 
 *Q-Q plots of standardized daily log returns against the standard normal distribution. The gray line is the diagonal, where normal data would fall. Drawn by [`plot_qq`](../../figures/plotting.py#L157-L177).*
 
-| Asset | Worst day in σ | Best day in σ | Normal's most extreme quantile in σ | Days beyond ±4σ | Expected if normal |
+| Asset | Worst day in σ | Best day in σ | Normal's most extreme quantile in σ | Days beyond ±4σ | Days beyond ±4σ if normal |
 |---|---|---|---|---|---|
 | SPY | -10.0 (16.03.2020) | +11.6 (13.10.2008) | ±3.85 | 52 | 0.5 |
 | TLT | -7.7 (17.03.2020) | +8.1 (20.03.2020) | ±3.77 | 16 | 0.4 |
